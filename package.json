@@ -1,0 +1,34 @@
+{
+  "name": "agentiq-workspace",
+  "version": "2.0.0",
+  "description": "AGENTIQ workspace root",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "workspaces": [
+    "server",
+    "web",
+    "fixtures"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c blue,magenta \"npm:dev:server\" \"npm:dev:web\"",
+    "dev:server": "npm --workspace server run dev",
+    "dev:web": "npm --workspace web run dev",
+    "fixtures": "npm --workspace fixtures run start",
+    "build": "npm --workspace web run build",
+    "test": "npm --workspace server run test && npm --workspace fixtures run test",
+    "lint": "npm --workspace server run lint",
+    "typecheck": "npm --workspace web run typecheck",
+    "migrate:users": "npm --workspace server run migrate:users",
+    "evaluate": "node evaluation/run.js",
+    "test:server": "npm --workspace server run test",
+    "test:fixtures": "npm --workspace fixtures run test",
+    "start": "npm --workspace server run start"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^4.1.10",
+    "concurrently": "10.0.5"
+  }
+}
